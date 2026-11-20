@@ -7,7 +7,8 @@ import {
 import {
     signInWithEmailAndPassword, signOut, onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import { db, auth } from "./gemeinsam/firebase.js";
+import { ref, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-storage.js";
+import { db, auth, storage } from "./gemeinsam/firebase.js";
 import { t, esc, formatDate, resizeImage } from "./gemeinsam/hilfsfunktionen.js";
 
 // Kategorien werden auf Deutsch gespeichert; CATEGORY_KEY verweist auf den Übersetzungsschlüssel.
@@ -117,6 +118,35 @@ function openDetailView(note) {
     });
 }
 
+// ---- Lernvideos (Firebase Storage, Ordner lernvideos/, nur nach Anmeldung lesbar) ----
+const VIDEOS = [
+    { file: "ap1-teil1.mp4", title: "Teil 1 · Planen und Durchführen", cards: "Karten 1–26 · 12 min" },
+    { file: "ap1-teil2.mp4", title: "Teil 2 · Kunden und Wirtschaft", cards: "Karten 27–52 · 13 min" },
+    { file: "ap1-teil3.mp4", title: "Teil 3 · IT-Systeme", cards: "Karten 53–60 · 5 min" }
+];
+let videosLoaded = false;
+
+async function renderVideos() {
+    if (videosLoaded) return;
+    videosLoaded = true;
+    const list = document.getElementById("video-list");
+    list.innerHTML = VIDEOS.map((v, i) => `
+        <div class="video-item">
+            <div class="video-head"><span class="video-title">${esc(v.title)}</span><span class="video-meta">${esc(v.cards)}</span></div>
+            <div class="video-slot" id="video-slot-${i}"></div>
+        </div>`).join("");
+    await Promise.all(VIDEOS.map(async (v, i) => {
+        const slot = document.getElementById(`video-slot-${i}`);
+        try {
+            const url = await getDownloadURL(ref(storage, `lernvideos/${v.file}`));
+            slot.innerHTML = `<video controls preload="metadata" playsinline src="${esc(url)}"></video>`;
+        } catch (e) {
+            slot.innerHTML = `<p class="video-missing">${esc(t('videos.missing', 'Video noch nicht hochgeladen.'))}</p>`;
+            console.error(v.file, e);
+        }
+    }));
+}
+
 // ---- Daten laden (Firestore) und Anmeldung ----
 function startListening() {
     if (unsubscribe) return;
@@ -143,11 +173,14 @@ onAuthStateChanged(auth, (user) => {
         fab.style.display = "block";
         renderFilters();
         startListening();
+        renderVideos();
     } else {
         gate.style.display = "flex";
         appEl.classList.remove("show");
         fab.style.display = "none";
         stopListening();
+        videosLoaded = false;
+        document.getElementById("video-list").innerHTML = "";
     }
 });
 

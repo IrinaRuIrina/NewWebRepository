@@ -39,7 +39,9 @@ window.I18N = {
         "form.save": "Speichern",
         "form.required": "Bitte Text oder Foto hinzufügen.",
         "form.saving": "Speichere …",
-        "form.saveFailed": "Speichern fehlgeschlagen: "
+        "form.saveFailed": "Speichern fehlgeschlagen: ",
+        "videos.title": "Lernvideos AP1",
+        "videos.missing": "Video noch nicht hochgeladen."
     },
     en: {
         "doc.title": "Notes",
@@ -80,7 +82,9 @@ window.I18N = {
         "form.save": "Save",
         "form.required": "Please add text or a photo.",
         "form.saving": "Saving …",
-        "form.saveFailed": "Saving failed: "
+        "form.saveFailed": "Saving failed: ",
+        "videos.title": "AP1 study videos",
+        "videos.missing": "Video not uploaded yet."
     },
     ru: {
         "doc.title": "Заметки",
@@ -121,6 +125,8 @@ window.I18N = {
         "form.save": "Сохранить",
         "form.required": "Пожалуйста, добавь текст или фото.",
         "form.saving": "Сохранение …",
-        "form.saveFailed": "Не удалось сохранить: "
+        "form.saveFailed": "Не удалось сохранить: ",
+        "videos.title": "Учебные видео AP1",
+        "videos.missing": "Видео ещё не загружено."
     }
 };
