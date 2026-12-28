@@ -78,6 +78,7 @@ img {
 
 .nav-links {
     display: flex;
+    align-items: center;
     gap: 2.5rem;
 }
 
@@ -499,15 +500,28 @@ img {
     }
 }
 
-@media (max-width: 600px) {
-    .navbar {
-        padding: 1.2rem 1.5rem;
+/* Kompaktere Navigation, damit alle Menüpunkte und der Sprachumschalter Platz haben */
+@media (max-width: 1600px) {
+    .nav-logo {
+        letter-spacing: 0.2em;
+        margin-right: 1.5rem;
     }
 
-    .navbar.scrolled {
-        padding: 0.8rem 1.5rem;
+    .nav-links {
+        gap: 1.3rem;
     }
 
+    .nav-links a {
+        font-size: 0.68rem;
+        letter-spacing: 0.08em;
+        line-height: 1.5;
+        text-align: center;
+        text-wrap: balance;
+    }
+}
+
+/* Menü zum Ausklappen auf Tablets und Handys */
+@media (max-width: 1100px) {
     .nav-links {
         position: fixed;
         top: 0;
@@ -545,6 +559,16 @@ img {
 
     .nav-toggle.active span:nth-child(3) {
         transform: rotate(-45deg) translate(5px, -5px);
+    }
+}
+
+@media (max-width: 600px) {
+    .navbar {
+        padding: 1.2rem 1.5rem;
+    }
+
+    .navbar.scrolled {
+        padding: 0.8rem 1.5rem;
     }
 
     .about {

@@ -9,7 +9,9 @@ veröffentlicht über GitHub Pages (Domain siehe `CNAME`).
 | Datei                      | Inhalt                                                        |
 |----------------------------|---------------------------------------------------------------|
 | `index.html`               | Startseite: Über mich, Galerie, Abenteuer, Kontakt            |
-| `jakobsweg.html`           | Reiseführer: Etappen, Übernachtungen, Karte, Kosten, Quellen  |
+| `jakobsweg.html`           | Reiseführer Zentralroute 2026: Etappen, Übernachtungen, Karte, Kosten, Quellen |
+| `kuestenroute-2027.html`   | Reiseführer Küstenroute 2027 (Planung), gleicher Aufbau       |
+| `packliste-2027.html`      | Packliste 2027 (noch leer)                                    |
 | `packliste-final.html`     | Endgültige Packliste mit Fotogalerie                          |
 | `geschichte-legenden.html` | Geschichte & Legenden des Camino Portugués                    |
 | `tagebuch.html`            | Reisetagebuch (Firebase, Einträge nur nach Anmeldung)         |
@@ -40,7 +42,8 @@ images/
   startseite/            Bilder der Startseite
   jakobsweg/             Bilder zum Jakobsweg
 data/
-  camino-central-route.geojson   Route für die Karte im Reiseführer
+  camino-central-route.geojson   Route 2026 für die Karte im Reiseführer
+  camino-coastal-route.geojson   Route 2027 (OpenStreetMap-Wege, berechnet mit BRouter)
 ```
 
 ## Übersetzungen

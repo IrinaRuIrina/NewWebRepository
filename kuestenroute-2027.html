@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="doc.title">Jakobsweg — Küstenroute 2027 | Barvenko</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+    <script src="js/uebersetzungen/kuestenroute-2027.js"></script>
+    <script src="js/i18n.js"></script>
+    <link rel="stylesheet" href="css/jakobsweg.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="index.html#hero" class="nav-logo">BARVENKO</a>
+        <div class="nav-links">
+            <a href="index.html#about" data-i18n="nav.about">Über mich</a>
+            <a href="index.html#gallery" data-i18n="nav.gallery">Galerie</a>
+            <a href="index.html#adventures" data-i18n="nav.adventures">Abenteuer</a>
+            <a href="jakobsweg.html" data-i18n="nav.zentral">Zentralroute 2026</a>
+            <a href="#toc" data-i18n="nav.kueste">Küstenroute 2027</a>
+            <a href="tagebuch.html">🐚 <span data-i18n="toc.diary">Live-Tagebuch</span></a>
+            <a href="geschichte-legenden.html">📜 <span data-i18n="nav.geschichte">Geschichte &amp; Legenden</span></a>
+            <a href="index.html#contact" data-i18n="nav.contact">Kontakt</a>
+            <div class="lang-switch">
+                <button data-lang="de" onclick="I18N_setLang('de')">DE</button>
+                <button data-lang="en" onclick="I18N_setLang('en')">EN</button>
+                <button data-lang="ru" onclick="I18N_setLang('ru')">RU</button>
+            </div>
+        </div>
+        <button class="nav-toggle" data-i18n-aria-label="nav.toggle" aria-label="Menü öffnen">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <!-- Titelbild -->
+    <header id="top" class="guide-hero">
+        <div class="guide-hero-content">
+            <p class="kicker" data-i18n="hero.kicker">Pilger-Reiseführer</p>
+            <h1 data-i18n-html="hero.title">Küstenroute 2027<br>Camino Portugués</h1>
+            <p class="lead" data-i18n-html="hero.lead">Diesmal am <strong>Atlantik</strong> entlang: von Porto über Vigo nach Santiago de Compostela, zum Schluss auf dem Spirituellen Weg mit dem Pilgerboot. Tag 1 ist die Ankunft in Porto, ab Tag 2 folgen 12 Etappen · ≈ 270 km.</p>
+            <div class="guide-badges">
+                <span class="guide-badge" data-i18n="hero.badge1">12 Etappen</span>
+                <span class="guide-badge" data-i18n="hero.badge2">≈ 270 km</span>
+                <span class="guide-badge">Porto → Santiago</span>
+            </div>
+            <a href="tagebuch.html" class="guide-diary-link" data-i18n="hero.diaryLink">🐚 Live-Tagebuch mitlesen</a>
+        </div>
+    </header>
+
+    <!-- Inhaltsverzeichnis -->
+    <section id="toc" class="guide-toc">
+        <h2 data-i18n="toc.title">Inhalt</h2>
+        <div class="guide-toc-grid">
+            <a href="#gesamtroute"><span>01</span><span data-i18n="toc.item1">Gesamtroute &amp; Etappen</span></a>
+            <a href="#uebernachtungen"><span>02</span><span data-i18n="toc.item3">Meine Übernachtungen</span></a>
+            <a href="#karten"><span>03</span><span data-i18n="toc.item4">Karten</span></a>
+            <a href="#packliste"><span>04</span><span data-i18n="toc.item5">Meine Packliste</span></a>
+            <a href="#kosten"><span>05</span><span data-i18n="toc.item6">Kostenübersicht</span></a>
+            <a href="#quellen"><span>06</span><span data-i18n="toc.item8">Quellen &amp; Hinweise</span></a>
+        </div>
+    </section>
+
+    <div class="guide-wrap">
+
+    <!-- 1. Gesamtroute -->
+    <section id="gesamtroute" class="guide-section">
+        <h2 data-i18n="gesamtroute.title">Gesamtroute</h2>
+        <p class="section-sub" data-i18n="gesamtroute.sub">Camino Portugués · Küstenweg + Spiritueller Weg</p>
+        <div class="guide-table-wrap">
+        <table class="guide-table">
+            <tr><th data-i18n="gesamtroute.th.kennzahl">Kennzahl</th><th data-i18n="gesamtroute.th.wert">Wert</th></tr>
+            <tr><td data-i18n="gesamtroute.row.start">Start</td><td data-i18n="gesamtroute.val.start">Kathedrale Porto (Sé), Portugal</td></tr>
+            <tr><td data-i18n="gesamtroute.row.ziel">Ziel</td><td data-i18n="gesamtroute.val.ziel">Kathedrale Santiago de Compostela, Galicien</td></tr>
+            <tr><td data-i18n="gesamtroute.row.termin">Termin</td><td data-i18n="gesamtroute.val.termin">2027 — genaues Datum folgt</td></tr>
+            <tr><td data-i18n="gesamtroute.row.gesamtlaenge">Gesamtlänge</td><td data-i18n="gesamtroute.val.laenge">≈ 270 km zu Fuß (ohne die Boote an Tag 6 und Tag 13; aus dem Kartenverlauf berechnet)</td></tr>
+            <tr><td data-i18n="gesamtroute.row.etappen">Etappen</td><td data-i18n="gesamtroute.val.etappen">12 Wandertage (Tag 2–13), Anreise an Tag 1</td></tr>
+            <tr><td data-i18n="gesamtroute.row.tagesdistanz">Ø Tagesdistanz</td><td data-i18n="gesamtroute.val.schnitt">≈ 22,5 km</td></tr>
+        </table>
+        </div>
+        <p class="packliste-final-link"><a href="geschichte-legenden.html">📜 <span data-i18n="gesamtroute.geschichteLink">Geschichte &amp; Legenden entlang der Route</span></a></p>
+    </section>
+
+    <!-- 2. Etappen -->
+    <section id="etappen" class="guide-section">
+        <h2 data-i18n="etappen.title">Die 12 Etappen</h2>
+        <p class="section-sub" data-i18n="etappen.sub">Zum Aufklappen anklicken</p>
+
+        <!-- Tag 1 -->
+        <details class="stage">
+            <summary>
+                <span class="day-num">1</span>
+                <span class="day-title"><strong data-i18n="d1.title">Ankunft in Porto</strong><span>Porto</span></span>
+                <span class="day-meta"><span class="chip" data-i18n="chip.anreise">Anreisetag</span></span>
+            </summary>
+            <div class="stage-body">
+                <h4 data-i18n="h4.ablauf">Ablauf</h4>
+                <p data-i18n="d1.text">Anreise nach Porto und erste Nacht in der Stadt. Wer Zeit hat, holt sich in der Kathedrale (Sé) schon den Pilgerstempel — dort beginnt am nächsten Morgen die erste Etappe.</p>
+                <h4 data-i18n="h4.unterkunft">Unterkunft</h4>
+                <p data-i18n="d1.unterkunft">Die Unterkunft in Porto ist noch offen.</p>
+            </div>
+        </details>
+
+        <!-- Tag 2 -->
+        <details class="stage">
+            <summary>
+                <span class="day-num">2</span>
+                <span class="day-title"><strong>Porto → Vila do Conde</strong><span data-i18n="s1.sub">Etappe 1</span></span>
+                <span class="day-meta"><span class="chip" data-i18n="s1.km">≈ 27,5 km</span><span class="chip" data-i18n="s1.zeit">ca. 7 h</span><span class="chip hard" data-i18n="s1.hm">+254 Hm</span><span class="chip hard">★★★</span></span>
+            </summary>
+            <div class="stage-body">
+                <h4 data-i18n="h4.strecke">Strecke</h4>
+                <p data-i18n-html="s1.strecke">Von der Kathedrale von Porto auf dem kürzeren Weg durchs Inland: erst durch die Stadt und die Vororte bei Maia, dann ländlicher bis zum Fluss Ave und nach Vila do Conde. Die Variante direkt am Meer ist mit rund 36 km deutlich länger. Wer lieber ans Wasser will, fährt mit der Metro nach Matosinhos und startet dort (≈ 24 km).</p>
+                <h4 data-i18n="h4.highlights">Highlights</h4>
+                <ul><li data-i18n-html="s1.highlights">⛪ Kathedrale Porto (Sé) &amp; erster Pilgerstempel · 🏛️ Aquädukt und Kloster Santa Clara in Vila do Conde · ⛵ Altstadt am Fluss Ave</li></ul>
+                <h4 data-i18n="h4.versorgung">Versorgung</h4>
+                <ul><li data-i18n-html="s1.versorgung">☕ Cafés und 🛒 Supermärkte in Porto, Maia und Vila do Conde · 🏧/💊 in allen größeren Orten</li></ul>
+                <h4 data-i18n="h4.unterkunft">Unterkunft</h4>
+                <p data-i18n-html="s1.unterkunft"><a class="book-link" href="https://www.gronze.com/portugal/oporto/vila-do-conde/albergue-casa-da-laura-coast" data-gronze target="_blank" rel="noopener">Albergue Casa da Laura – Coast</a>, Rua General Lemos 21 — Bett im Schlafsaal 20 €, Doppelzimmer 50 €. Check-in 14:30–20:00. Ganzjährig geöffnet. Tel. +351 935 470 990. <span class="booked-mark">✓</span>reservierbar · <strong>noch nicht reserviert</strong>.</p>
+                <h4 data-i18n="h4.achtungTipp">Achtung &amp; Tipp</h4>
+                <ul><li data-i18n-html="s1.tipp">⚠️ Viel Asphalt und Verkehr am Stadtausgang. 💡 Der erste Tag ist gleich einer der längsten — früh starten, Tempo rausnehmen</li></ul>
+            </div>
+        </details>
+
+        <!-- Tag 3 -->
+        <details class="stage">
+            <summary>
+                <span class="day-num">3</span>
+                <span class="day-title"><strong>Vila do Conde → Esposende</strong><span data-i18n="s2.sub">Etappe 2</span></span>
+                <span class="day-meta"><span class="chip" data-i18n="s2.km">≈ 23,5 km</span><span class="chip" data-i18n="s2.zeit">ca. 5,5 h</span><span class="chip" data-i18n="s2.hm">+86 Hm</span><span class="chip">★★☆</span></span>
+            </summary>
+            <div class="stage-body">
+                <h4 data-i18n="h4.strecke">Strecke</h4>
+                <p data-i18n-html="s2.strecke">Flacher Tag am Atlantik mit vielen Holzstegen durch die Dünen: über Póvoa de Varzim und Apúlia nach Fão, dann über den Cávado nach Esposende.</p>
+                <h4 data-i18n="h4.highlights">Highlights</h4>
+                <ul><li data-i18n-html="s2.highlights">🏖️ Strände von Póvoa de Varzim · 🌬️ Windmühlen in den Dünen von Apúlia · 🌊 Mündung des Cávado</li></ul>
+                <h4 data-i18n="h4.versorgung">Versorgung</h4>
+                <ul><li data-i18n-html="s2.versorgung">☕ Cafés in Póvoa, Apúlia und Fão · 🛒/🏧/💊 in Póvoa de Varzim und Esposende</li></ul>
+                <h4 data-i18n="h4.unterkunft">Unterkunft</h4>
+                <p data-i18n-html="s2.unterkunft"><a class="book-link" href="https://www.gronze.com/portugal/braga/esposende/hostel-eleven" data-gronze target="_blank" rel="noopener">Hostel Eleven</a>, Rua Narciso Ferreira 57 — Bett im Schlafsaal ab 15 €, Doppelzimmer ab 40 €. Tel. +351 962 651 485. <span class="booked-mark">✓</span>reservierbar · <strong>noch nicht reserviert</strong>.</p>
+                <h4 data-i18n="h4.achtungTipp">Achtung &amp; Tipp</h4>
+                <ul><li data-i18n-html="s2.tipp">⚠️ Kaum Schatten, oft Wind — Sonnencreme und Kopfbedeckung. 💡 Holzstege können bei Nässe rutschig sein</li></ul>
+            </div>
+        </details>
+
+        <!-- Tag 4 -->
+        <details class="stage">
+            <summary>
+                <span class="day-num">4</span>
+                <span class="day-title"><strong>Esposende → Viana do Castelo</strong><span data-i18n="s3.sub">Etappe 3</span></span>
+                <span class="day-meta"><span class="chip" data-i18n="s3.km">≈ 26,5 km</span><span class="chip" data-i18n="s3.zeit">ca. 6,5 h</span><span class="chip" data-i18n="s3.hm">+158 Hm</span><span class="chip">★★☆</span></span>
+            </summary>
+            <div class="stage-body">
+                <h4 data-i18n="h4.strecke">Strecke</h4>
+                <p data-i18n-html="s3.strecke">Zum ersten Mal leicht hügelig: durch Marinhas, Belinho und Castelo do Neiva, immer wieder durch Waldstücke. Zum Schluss über die lange Eiffel-Brücke in die Altstadt von Viana do Castelo.</p>
+                <h4 data-i18n="h4.highlights">Highlights</h4>
+                <ul><li data-i18n-html="s3.highlights">🌉 Eiffel-Brücke über den Rio Lima (1878) · 🏛️ Praça da República · ⛪ Basilika Santa Luzia mit Weitblick (auch per Standseilbahn)</li></ul>
+                <h4 data-i18n="h4.versorgung">Versorgung</h4>
+                <ul><li data-i18n-html="s3.versorgung">☕ Cafés in Marinhas und den Dörfern · 🛒/🏧/💊 in Esposende und Viana do Castelo</li></ul>
+                <h4 data-i18n="h4.unterkunft">Unterkunft</h4>
+                <p data-i18n-html="s3.unterkunft"><a class="book-link" href="https://www.gronze.com/portugal/viana-do-castelo/viana-do-castelo/pousada-juventude-viana-do-castelo" data-gronze target="_blank" rel="noopener">Pousada de Juventude</a>, Rua de Limia — Bett im Schlafsaal ab 23 €, Doppelzimmer ab 44 €. Check-in 18:00. Ganzjährig geöffnet. Tel. +351 258 838 458. <span class="booked-mark">✓</span>reservierbar · <strong>noch nicht reserviert</strong>.</p>
+                <h4 data-i18n="h4.achtungTipp">Achtung &amp; Tipp</h4>
+                <ul><li data-i18n-html="s3.tipp">⚠️ Schmaler Gehweg auf der Brücke. 💡 Die Unterkunft liegt gleich nach der Brücke, etwa 200 m entfernt</li></ul>
+            </div>
+        </details>
+
+        <!-- Tag 5 -->
+        <details class="stage">
+            <summary>
+                <span class="day-num">5</span>
+                <span class="day-title"><strong>Viana do Castelo → Caminha</strong><span data-i18n="s4.sub">Etappe 4</span></span>
+                <span class="day-meta"><span class="chip" data-i18n="s4.km">≈ 27,5 km</span><span class="chip" data-i18n="s4.zeit">ca. 7,5 h</span><span class="chip hard" data-i18n="s4.hm">+492 Hm</span><span class="chip hard">★★★</span></span>
+            </summary>
+            <div class="stage-body">
+                <h4 data-i18n="h4.strecke">Strecke</h4>
+                <p data-i18n-html="s4.strecke">Letzter voller Tag in Portugal und einer der längsten: über Carreço und Afife nach Vila Praia de Âncora, dann am Strand von Moledo vorbei bis Caminha an der Mündung des Minho.</p>
+                <h4 data-i18n="h4.highlights">Highlights</h4>
+                <ul><li data-i18n-html="s4.highlights">🏖️ Strand von Moledo · ⛰️ Blick auf den Monte Santa Trega in Spanien · 🏛️ Altstadt von Caminha mit Uhrturm</li></ul>
+                <h4 data-i18n="h4.versorgung">Versorgung</h4>
+                <ul><li data-i18n-html="s4.versorgung">☕ Pausen in Vila Praia de Âncora und Moledo · 🛒/🏧/💊 in Viana, Âncora und Caminha</li></ul>
+                <h4 data-i18n="h4.unterkunft">Unterkunft</h4>
+                <p data-i18n-html="s4.unterkunft"><a class="book-link" href="https://www.gronze.com/portugal/viana-do-castelo/caminha/albergue-bom-caminha" data-gronze target="_blank" rel="noopener">Albergue Bom Caminha</a>, Rua de Benemérito Joaquim Rosas 25–29 — Bett im Schlafsaal 16–17 €, Einzelzimmer ab 35 €, Doppelzimmer ab 40 €. Check-in 14:00–19:00. Geöffnet 15.03.–30.10.. Tel. +351 963 528 441. <span class="booked-mark">✓</span>reservierbar · <strong>noch nicht reserviert</strong>.</p>
+                <h4 data-i18n="h4.achtungTipp">Achtung &amp; Tipp</h4>
+                <ul><li data-i18n-html="s4.tipp">⚠️ Langer Tag, früh starten. 💡 Heute das Boot über den Minho für morgen buchen</li></ul>
+            </div>
+        </details>
+
+        <!-- Tag 6 -->
+        <details class="stage">
+            <summary>
+                <span class="day-num">6</span>
+                <span class="day-title"><strong>Caminha → Viladesuso 🇪🇸</strong><span data-i18n="s5.sub">Etappe 5</span></span>
+                <span class="day-meta"><span class="chip" data-i18n="s5.km">≈ 20,5 km</span><span class="chip" data-i18n="s5.zeit">ca. 5,5 h</span><span class="chip" data-i18n="s5.hm">+223 Hm</span><span class="chip">★★☆</span></span>
+            </summary>
+            <div class="stage-body">
+                <div class="infobox warn" data-i18n-html="s5.warn"><strong>Grenze Portugal → Spanien!</strong> Uhr 1 Stunde vorstellen. Boot am Vortag buchen: Xacobeo Transfer 9 €, Taxi Mar 6 € (Stand 2026).</div>
+                <h4 data-i18n="h4.strecke">Strecke</h4>
+                <p data-i18n-html="s5.strecke">Morgens mit dem Boot über den Minho (ca. 10 Min.) nach Spanien. Dann über A Guarda an der wilden Küste entlang nach Oia und weiter bis Viladesuso.</p>
+                <h4 data-i18n="h4.highlights">Highlights</h4>
+                <ul><li data-i18n-html="s5.highlights">⛴️ Bootsfahrt über die Grenze · ⚓ Hafen von A Guarda · ⛪ Kloster Santa María de Oia direkt am Meer</li></ul>
+                <h4 data-i18n="h4.versorgung">Versorgung</h4>
+                <ul><li data-i18n-html="s5.versorgung">☕ Cafés in A Guarda und Oia · 🛒/🏧/💊 in A Guarda — danach wird das Angebot dünn</li></ul>
+                <h4 data-i18n="h4.unterkunft">Unterkunft</h4>
+                <p data-i18n-html="s5.unterkunft"><a class="book-link" href="https://www.gronze.com/galicia/pontevedra/viladesuso/albergue-da-estrela" data-gronze target="_blank" rel="noopener">Albergue da Estrela</a>, Estrada Vella 2 — Bett im Schlafsaal 18–20 €. Check-in 14:00–20:00. Geöffnet 01.02.–10.11.. Tel. +34 649 286 110. <span class="booked-mark">✓</span>reservierbar · <strong>noch nicht reserviert</strong>.</p>
+                <h4 data-i18n="h4.achtungTipp">Achtung &amp; Tipp</h4>
+                <ul><li data-i18n-html="s5.tipp">💡 In Viladesuso gibt es wenige Betten — diese Nacht früh reservieren</li></ul>
+            </div>
+        </details>
+
+        <!-- Tag 7 -->
+        <details class="stage">
+            <summary>
+                <span class="day-num">7</span>
+                <span class="day-title"><strong>Viladesuso → Baiona</strong><span data-i18n="s6.sub">Etappe 6</span></span>
+                <span class="day-meta"><span class="chip" data-i18n="s6.km">≈ 14,5 km</span><span class="chip" data-i18n="s6.zeit">ca. 3,5 h</span><span class="chip" data-i18n="s6.hm">+90 Hm</span><span class="chip">★☆☆</span></span>
+            </summary>
+            <div class="stage-body">
+                <h4 data-i18n="h4.strecke">Strecke</h4>
+                <p data-i18n-html="s6.strecke">Kurzer Tag an der Felsküste: über Mougás in Richtung Cabo Silleiro und hinüber nach Baiona. So bleibt der Nachmittag für Strand und Altstadt.</p>
+                <h4 data-i18n="h4.highlights">Highlights</h4>
+                <ul><li data-i18n-html="s6.highlights">🌊 Felsküste und Leuchtturm am Cabo Silleiro · 🏰 Festung Monterreal · 🏛️ Altstadt von Baiona</li></ul>
+                <h4 data-i18n="h4.versorgung">Versorgung</h4>
+                <ul><li data-i18n-html="s6.versorgung">⚠️ Unterwegs wenig Einkehr — Wasser und Snacks mitnehmen · 🛒/🏧/💊 in Baiona</li></ul>
+                <h4 data-i18n="h4.unterkunft">Unterkunft</h4>
+                <p data-i18n-html="s6.unterkunft"><a class="book-link" href="https://www.gronze.com/galicia/pontevedra/baiona/albergue-estela-do-mar" data-gronze target="_blank" rel="noopener">Albergue Estela do Mar</a>, Rúa Laureano Salgado 15 — Bett im Schlafsaal 19 €. Private Zimmer vorhanden, Preis nicht auf Gronze. Check-in 13:00. Geöffnet 09.01.–15.12.. Tel. +34 986 133 213. <span class="booked-mark">✓</span>reservierbar · <strong>noch nicht reserviert</strong>.</p>
+                <h4 data-i18n="h4.achtungTipp">Achtung &amp; Tipp</h4>
+                <ul><li data-i18n-html="s6.tipp">⚠️ Abschnitte neben der Küstenstraße. 💡 Bei Wind eine Schicht mehr griffbereit haben</li></ul>
+            </div>
+        </details>
+
+        <!-- Tag 8 -->
+        <details class="stage">
+            <summary>
+                <span class="day-num">8</span>
+                <span class="day-title"><strong>Baiona → Vigo</strong><span data-i18n="s7.sub">Etappe 7</span></span>
+                <span class="day-meta"><span class="chip" data-i18n="s7.km">≈ 24,5 km</span><span class="chip" data-i18n="s7.zeit">ca. 6 h</span><span class="chip" data-i18n="s7.hm">+221 Hm</span><span class="chip">★★☆</span></span>
+            </summary>
+            <div class="stage-body">
+                <h4 data-i18n="h4.strecke">Strecke</h4>
+                <p data-i18n-html="s7.strecke">An den Stränden von Nigrán und Samil entlang, am Ende ein längeres Stück durch die Stadt bis ins Zentrum von Vigo.</p>
+                <h4 data-i18n="h4.highlights">Highlights</h4>
+                <ul><li data-i18n-html="s7.highlights">🏖️ Praia América · 🏖️ Strand von Samil mit Blick auf die Islas Cíes · 🏛️ Casco Vello, die Altstadt von Vigo</li></ul>
+                <h4 data-i18n="h4.versorgung">Versorgung</h4>
+                <ul><li data-i18n-html="s7.versorgung">☕ Cafés an den Stränden · 🛒/🏧/💊 in Nigrán und Vigo reichlich</li></ul>
+                <h4 data-i18n="h4.unterkunft">Unterkunft</h4>
+                <p data-i18n-html="s7.unterkunft"><a class="book-link" href="https://www.gronze.com/galicia/pontevedra/vigo/hostal-ancla-dorada" data-gronze target="_blank" rel="noopener">Hostal Ancla Dorada</a>, Rúa dos Irmandiños 2 — Einzelzimmer ab 28 €, Doppelzimmer ab 33 €. Tel. +34 986 436 607. <span class="booked-mark">✓</span>reservierbar · <strong>noch nicht reserviert</strong>.</p>
+                <h4 data-i18n="h4.achtungTipp">Achtung &amp; Tipp</h4>
+                <ul><li data-i18n-html="s7.tipp">💡 Ab Vigo 2 Stempel pro Tag für die Compostela sammeln</li></ul>
+            </div>
+        </details>
+
+        <!-- Tag 9 -->
+        <details class="stage">
+            <summary>
+                <span class="day-num">9</span>
+                <span class="day-title"><strong>Vigo → Redondela</strong><span data-i18n="s8.sub">Etappe 8</span></span>
+                <span class="day-meta"><span class="chip" data-i18n="s8.km">≈ 14 km</span><span class="chip" data-i18n="s8.zeit">ca. 4 h</span><span class="chip" data-i18n="s8.hm">+266 Hm</span><span class="chip">★☆☆</span></span>
+            </summary>
+            <div class="stage-body">
+                <h4 data-i18n="h4.strecke">Strecke</h4>
+                <p data-i18n-html="s8.strecke">Kurzer Erholungstag: aus der Stadt hinaus und auf einem Waldweg oberhalb der Ría de Vigo nach Redondela.</p>
+                <h4 data-i18n="h4.highlights">Highlights</h4>
+                <ul><li data-i18n-html="s8.highlights">🌊 Blick auf die Ría de Vigo · 🌉 Rande-Brücke · 🚂 Eisenbahn-Viadukte über Redondela</li></ul>
+                <h4 data-i18n="h4.versorgung">Versorgung</h4>
+                <ul><li data-i18n-html="s8.versorgung">☕ Vor dem Waldweg in Vigo frühstücken und Wasser auffüllen · 🛒/🏧/💊 in Vigo und Redondela</li></ul>
+                <h4 data-i18n="h4.unterkunft">Unterkunft</h4>
+                <p data-i18n-html="s8.unterkunft"><a class="book-link" href="https://www.gronze.com/galicia/pontevedra/redondela/albergue-conserveira" data-gronze target="_blank" rel="noopener">Albergue A Conserveira</a>, Rúa Pai Crespo 60 — Bett im Schlafsaal 16–17 €, Doppelzimmer 50 €. Check-in 12:00. Ganzjährig geöffnet. Tel. +34 676 667 293. <span class="booked-mark">✓</span>reservierbar · <strong>noch nicht reserviert</strong>.</p>
+                <h4 data-i18n="h4.achtungTipp">Achtung &amp; Tipp</h4>
+                <ul><li data-i18n-html="s8.tipp">💡 In Redondela trifft der Küstenweg auf die Zentralroute — ab hier sind mehr Pilger unterwegs</li></ul>
+            </div>
+        </details>
+
+        <!-- Tag 10 -->
+        <details class="stage">
+            <summary>
+                <span class="day-num">10</span>
+                <span class="day-title"><strong>Redondela → Pontevedra</strong><span data-i18n="s9.sub">Etappe 9</span></span>
+                <span class="day-meta"><span class="chip" data-i18n="s9.km">≈ 19,5 km</span><span class="chip" data-i18n="s9.zeit">ca. 5 h</span><span class="chip" data-i18n="s9.hm">+363 Hm</span><span class="chip">★★☆</span></span>
+            </summary>
+            <div class="stage-body">
+                <h4 data-i18n="h4.strecke">Strecke</h4>
+                <p data-i18n-html="s9.strecke">Diesen Tag kenne ich schon von 2026: über Arcade und die mittelalterliche Ponte Sampaio, dann durch den Wald nach Pontevedra.</p>
+                <h4 data-i18n="h4.highlights">Highlights</h4>
+                <ul><li data-i18n-html="s9.highlights">🦪 Austern in Arcade · 🌉 Ponte Sampaio · ⛪ Santuario da Peregrina und Altstadt von Pontevedra</li></ul>
+                <h4 data-i18n="h4.versorgung">Versorgung</h4>
+                <ul><li data-i18n-html="s9.versorgung">☕ Mittag in Arcade · 🛒/🏧/💊 in Redondela und Pontevedra</li></ul>
+                <h4 data-i18n="h4.unterkunft">Unterkunft</h4>
+                <p data-i18n-html="s9.unterkunft"><a class="book-link" href="https://www.gronze.com/galicia/pontevedra/pontevedra/nacama-hostel" data-gronze target="_blank" rel="noopener">Nacama Hostel</a>, Rúa das Lavandeiras 1 — Bett im Schlafsaal 20–22 €. Check-in 13:00–18:00. Geöffnet März–November. Tel. +34 986 050 888. <span class="booked-mark">✓</span>reservierbar · <strong>noch nicht reserviert</strong>.</p>
+                <h4 data-i18n="h4.achtungTipp">Achtung &amp; Tipp</h4>
+                <ul><li data-i18n-html="s9.tipp">💡 Das Nacama Hostel kenne ich von 2026. Es liegt etwa 700 m außerhalb der Altstadt</li></ul>
+            </div>
+        </details>
+
+        <!-- Tag 11 -->
+        <details class="stage">
+            <summary>
+                <span class="day-num">11</span>
+                <span class="day-title"><strong>Pontevedra → Armenteira</strong><span data-i18n="s10.sub">Etappe 10</span></span>
+                <span class="day-meta"><span class="chip" data-i18n="s10.km">≈ 21,5 km</span><span class="chip" data-i18n="s10.zeit">ca. 6 h</span><span class="chip hard" data-i18n="s10.hm">+670 Hm</span><span class="chip hard">★★★</span></span>
+            </summary>
+            <div class="stage-body">
+                <div class="infobox warn" data-i18n-html="s10.warn"><strong>Die anstrengendste Etappe:</strong> Nach Combarro geht es von Meereshöhe auf rund 400 m hinauf.</div>
+                <h4 data-i18n="h4.strecke">Strecke</h4>
+                <p data-i18n-html="s10.strecke">Nach gut 3 km zweigt der Spirituelle Weg (Variante Espiritual) von der Zentralroute ab. Über das Kloster Poio geht es ans Meer nach Combarro, danach steil hinauf in die Berge und zum Kloster Armenteira.</p>
+                <h4 data-i18n="h4.highlights">Highlights</h4>
+                <ul><li data-i18n-html="s10.highlights">⛪ Kloster San Xoán de Poio · 🏘️ Combarro mit seinen Hórreos (Kornspeichern) am Wasser · ⛪ Kloster Santa María de Armenteira</li></ul>
+                <h4 data-i18n="h4.versorgung">Versorgung</h4>
+                <ul><li data-i18n-html="s10.versorgung">☕/🛒 in Poio und Combarro — vor dem Aufstieg Wasser auffüllen · 🏧/💊 in Pontevedra</li></ul>
+                <h4 data-i18n="h4.unterkunft">Unterkunft</h4>
+                <p data-i18n-html="s10.unterkunft"><a class="book-link" href="https://www.gronze.com/galicia/pontevedra/armenteira/caroi-hostel-rooms" data-gronze target="_blank" rel="noopener">Caroi Hostel &amp; Rooms</a>, Lugar Vilar 5C — Bett im Schlafsaal ab 29 €, Einzelzimmer ab 76 €, Doppelzimmer ab 80 €. Check-in 13:00–19:00. Ganzjährig geöffnet. Tel. +34 696 891 819. <span class="booked-mark">✓</span>reservierbar · <strong>noch nicht reserviert</strong>.</p>
+                <h4 data-i18n="h4.achtungTipp">Achtung &amp; Tipp</h4>
+                <ul><li data-i18n-html="s10.tipp">💡 In Combarro lange Pause machen. In Armenteira gibt es wenige Betten — früh reservieren</li></ul>
+            </div>
+        </details>
+
+        <!-- Tag 12 -->
+        <details class="stage">
+            <summary>
+                <span class="day-num">12</span>
+                <span class="day-title"><strong>Armenteira → Vilanova de Arousa</strong><span data-i18n="s11.sub">Etappe 11</span></span>
+                <span class="day-meta"><span class="chip" data-i18n="s11.km">≈ 24 km</span><span class="chip" data-i18n="s11.zeit">ca. 6 h</span><span class="chip" data-i18n="s11.hm">+250 Hm</span><span class="chip">★★☆</span></span>
+            </summary>
+            <div class="stage-body">
+                <h4 data-i18n="h4.strecke">Strecke</h4>
+                <p data-i18n-html="s11.strecke">Meist bergab: auf der Ruta da Pedra e da Auga am Bach entlang, vorbei an alten Mühlen und kleinen Wasserfällen. Dann durch Weinberge und zur Ría de Arousa.</p>
+                <h4 data-i18n="h4.highlights">Highlights</h4>
+                <ul><li data-i18n-html="s11.highlights">💧 Mühlen und Wasserfälle · 🍇 Albariño-Weinberge · 🌊 Ría de Arousa</li></ul>
+                <h4 data-i18n="h4.versorgung">Versorgung</h4>
+                <ul><li data-i18n-html="s11.versorgung">☕ Cafés in Barrantes · 🛒/🏧/💊 in Vilanova de Arousa</li></ul>
+                <h4 data-i18n="h4.unterkunft">Unterkunft</h4>
+                <p data-i18n-html="s11.unterkunft"><a class="book-link" href="https://www.gronze.com/galicia/pontevedra/vilanova-arousa/albergue-salazon" data-gronze target="_blank" rel="noopener">Albergue A Salazón</a>, Caleixón do Boliche 7 — Bett im Schlafsaal 22 €, Doppelzimmer 54 €. Check-in 14:00–17:00. Geöffnet 20.03.–02.11.. Tel. +34 606 365 561. <span class="booked-mark">✓</span>reservierbar · <strong>noch nicht reserviert</strong>.</p>
+                <h4 data-i18n="h4.achtungTipp">Achtung &amp; Tipp</h4>
+                <ul><li data-i18n-html="s11.tipp">⚠️ Der Mühlenweg kann bei Nässe rutschig sein. 💡 Check-in im A Salazón nur 14:00–17:00 Uhr, später nach Absprache</li></ul>
+            </div>
+        </details>
+
+        <!-- Tag 13 -->
+        <details class="stage">
+            <summary>
+                <span class="day-num">13</span>
+                <span class="day-title"><strong>Vilanova de Arousa → Santiago de Compostela 🎉</strong><span data-i18n="s12.sub">Etappe 12</span></span>
+                <span class="day-meta"><span class="chip" data-i18n="s12.km">≈ 26 km</span><span class="chip" data-i18n="s12.zeit">ca. 7 h</span><span class="chip hard" data-i18n="s12.hm">+398 Hm</span><span class="chip hard">★★★</span></span>
+            </summary>
+            <div class="stage-body">
+                <div class="infobox warn" data-i18n-html="s12.warn"><strong>Zuerst das Boot klären!</strong> Die Abfahrt hängt von der Flut ab, ich brauche ein Boot am Morgen (Richtwert 30 €). Fährt es erst mittags, plane ich eine Nacht in O Faramello ein. Den Rückflug erst danach buchen.</div>
+                <h4 data-i18n="h4.strecke">Strecke</h4>
+                <p data-i18n-html="s12.strecke">Morgens mit dem Pilgerboot über die Ría de Arousa und den Fluss Ulla nach Pontecesures — auf den Spuren der Traslatio, der Überführung des Apostels. Von dort zu Fuß über Padrón und O Faramello bis zur Kathedrale.</p>
+                <h4 data-i18n="h4.highlights">Highlights</h4>
+                <ul><li data-i18n-html="s12.highlights">⛵ Traslatio-Route mit dem Boot · ⛪ Iria Flavia · ⛪ Kathedrale von Santiago und Praza do Obradoiro</li></ul>
+                <h4 data-i18n="h4.versorgung">Versorgung</h4>
+                <ul><li data-i18n-html="s12.versorgung">☕ Cafés in Pontecesures, Padrón und A Escravitude · 🛒/🏧/💊 in Padrón und O Milladoiro</li></ul>
+                <h4 data-i18n="h4.unterkunft">Unterkunft</h4>
+                <p data-i18n-html="s12.unterkunft"><a class="book-link" href="https://www.gronze.com/galicia/coruna/santiago-compostela/albergue-porta-real" data-gronze target="_blank" rel="noopener">Albergue Porta Real</a>, Rúa dos Concheiros 10 — Bett im Schlafsaal ab 21 €. Check-in 13:00–17:00. Geöffnet 01.04.–31.10.. Tel. +34 633 610 114. <span class="booked-mark">✓</span>reservierbar · <strong>noch nicht reserviert</strong>.</p>
+                <h4 data-i18n="h4.achtungTipp">Achtung &amp; Tipp</h4>
+                <ul><li data-i18n-html="s12.tipp">💡 Compostela im Pilgerbüro abholen (Rúa Carretas 33). Porta Real liegt 1,2 km von der Kathedrale entfernt, Check-in 13:00–17:00 Uhr — Ankunftszeit vorher absprechen</li></ul>
+                <h4 data-i18n="day14.h4.ablauf">Ablauf am Zieltag</h4>
+                <ul><li data-i18n-html="day14.ablauf2">Pilgermesse i.d.R. 12:00 &amp; 19:30 Uhr (Botafumeiro-Zeiten prüfen)</li></ul>
+                <div class="external-links"><a href="https://oficinadelperegrino.com" target="_blank" rel="noopener" data-i18n="link.pilgerbuero">Pilgerbüro Santiago ↗</a></div>
+            </div>
+        </details>
+
+        <div class="infobox tip">
+            <p><strong data-i18n="gesamtroute.wetter.title">Beste Reisezeit &amp; Wetter</strong></p>
+            <p data-i18n-html="wetter.text">Am schönsten und ruhigsten ist es von <strong>Mitte Mai bis Mitte Juni</strong>. Alle ausgesuchten Herbergen sind laut Gronze vom <strong>1. April bis 30. Oktober</strong> geöffnet. Am Atlantik weht oft Wind, in Galicien sind jederzeit Schauer möglich. <strong>2027 ist Heiliges Jahr</strong> — es werden mehr Pilger unterwegs sein, also früh reservieren.</p>
+            <div class="external-links">
+                <a href="https://www.ipma.pt" target="_blank" rel="noopener" data-i18n="link.wetterPT">Wetter Portugal (IPMA) ↗</a>
+                <a href="https://www.aemet.es" target="_blank" rel="noopener" data-i18n="link.wetterES">Wetter Galicien (AEMET) ↗</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Übernachtungen -->
+    <section id="uebernachtungen" class="guide-section">
+        <h2 data-i18n="toc.item3">Meine Übernachtungen</h2>
+        <p class="section-sub" data-i18n="uebernachtungen.sub">Alle Unterkünfte von Gronze · noch nichts reserviert</p>
+        <h3 data-i18n="uebernachtungen.h3x">Meine ausgesuchten Unterkünfte mit Kontakt</h3>
+        <div class="guide-table-wrap">
+        <table class="guide-table guide-table--kompakt">
+            <tr><th data-i18n="uebernachtungen.th.nacht">Nacht</th><th data-i18n="uebernachtungen.th.ort">Ort</th><th data-i18n="uebernachtungen.th.unterkunft">Unterkunft &amp; Kontakt</th><th data-i18n="uebernachtungen.th.bett">Einzelbett</th><th data-i18n="uebernachtungen.th.dz">Doppelzimmer</th><th data-i18n="uebernachtungen.th.reservierbar">Reservierung</th><th data-i18n="uebernachtungen.th.karte">Karte / Gronze</th></tr>
+            <tr>
+                <td><span data-i18n="map.tag">Tag</span> 1</td><td>Porto</td>
+                <td><span class="book-note" data-i18n="d1.unterkunft">Die Unterkunft in Porto ist noch offen.</span></td>
+                <td>—</td><td>—</td>
+                <td><span class="res-open" data-i18n="st.offen">noch nicht reserviert</span></td>
+                <td>—</td>
+            </tr>
+            <tr>
+                <td><span data-i18n="map.tag">Tag</span> 2</td><td>Vila do Conde</td>
+                <td><a class="book-link" href="https://www.gronze.com/portugal/oporto/vila-do-conde/albergue-casa-da-laura-coast" data-gronze target="_blank" rel="noopener">Albergue Casa da Laura – Coast</a><br><span class="book-note" data-i18n="s1.note">Rua General Lemos 21 · Tel. +351 935 470 990 · Check-in 14:30–20:00 · ganzjährig geöffnet</span></td>
+                <td data-i18n-html="s1.p1">20 €</td>
+                <td data-i18n="s1.p2">50 €</td>
+                <td><span class="booked-mark">✓</span><span data-i18n="st.reservierbar">reservierbar</span><br><span class="res-open" data-i18n="st.offen">noch nicht reserviert</span></td>
+                <td><a class="book-link" href="https://www.google.com/maps/search/?api=1&amp;query=41.356805%2C-8.742935" target="_blank" rel="noopener" data-i18n="link.karte">Karte ↗</a><br><a class="book-link" href="https://www.gronze.com/portugal/oporto/vila-do-conde/albergue-casa-da-laura-coast" data-gronze target="_blank" rel="noopener">Gronze ↗</a></td>
+            </tr>
+            <tr>
+                <td><span data-i18n="map.tag">Tag</span> 3</td><td>Esposende</td>
+                <td><a class="book-link" href="https://www.gronze.com/portugal/braga/esposende/hostel-eleven" data-gronze target="_blank" rel="noopener">Hostel Eleven</a><br><span class="book-note" data-i18n="s2.note">Rua Narciso Ferreira 57 · Tel. +351 962 651 485</span></td>
+                <td data-i18n-html="s2.p1">ab 15 €</td>
+                <td data-i18n="s2.p2">ab 40 €</td>
+                <td><span class="booked-mark">✓</span><span data-i18n="st.reservierbar">reservierbar</span><br><span class="res-open" data-i18n="st.offen">noch nicht reserviert</span></td>
+                <td><a class="book-link" href="https://www.google.com/maps/search/?api=1&amp;query=41.530204%2C-8.779843" target="_blank" rel="noopener" data-i18n="link.karte">Karte ↗</a><br><a class="book-link" href="https://www.gronze.com/portugal/braga/esposende/hostel-eleven" data-gronze target="_blank" rel="noopener">Gronze ↗</a></td>
+            </tr>
+            <tr>
+                <td><span data-i18n="map.tag">Tag</span> 4</td><td>Viana do Castelo</td>
+                <td><a class="book-link" href="https://www.gronze.com/portugal/viana-do-castelo/viana-do-castelo/pousada-juventude-viana-do-castelo" data-gronze target="_blank" rel="noopener">Pousada de Juventude</a><br><span class="book-note" data-i18n="s3.note">Rua de Limia · Tel. +351 258 838 458 · Check-in 18:00 · ganzjährig geöffnet</span></td>
+                <td data-i18n-html="s3.p1">ab 23 €</td>
+                <td data-i18n="s3.p2">ab 44 €</td>
+                <td><span class="booked-mark">✓</span><span data-i18n="st.reservierbar">reservierbar</span><br><span class="res-open" data-i18n="st.offen">noch nicht reserviert</span></td>
+                <td><a class="book-link" href="https://www.google.com/maps/search/?api=1&amp;query=41.695794%2C-8.818284" target="_blank" rel="noopener" data-i18n="link.karte">Karte ↗</a><br><a class="book-link" href="https://www.gronze.com/portugal/viana-do-castelo/viana-do-castelo/pousada-juventude-viana-do-castelo" data-gronze target="_blank" rel="noopener">Gronze ↗</a></td>
+            </tr>
+            <tr>
+                <td><span data-i18n="map.tag">Tag</span> 5</td><td>Caminha</td>
+                <td><a class="book-link" href="https://www.gronze.com/portugal/viana-do-castelo/caminha/albergue-bom-caminha" data-gronze target="_blank" rel="noopener">Albergue Bom Caminha</a><br><span class="book-note" data-i18n="s4.note">Rua de Benemérito Joaquim Rosas 25–29 · Tel. +351 963 528 441 · Check-in 14:00–19:00 · geöffnet 15.03.–30.10.</span></td>
+                <td data-i18n-html="s4.p1">16–17 €</td>
+                <td data-i18n="s4.p2">ab 40 €</td>
+                <td><span class="booked-mark">✓</span><span data-i18n="st.reservierbar">reservierbar</span><br><span class="res-open" data-i18n="st.offen">noch nicht reserviert</span></td>
+                <td><a class="book-link" href="https://www.google.com/maps/search/?api=1&amp;query=41.873481%2C-8.840829" target="_blank" rel="noopener" data-i18n="link.karte">Karte ↗</a><br><a class="book-link" href="https://www.gronze.com/portugal/viana-do-castelo/caminha/albergue-bom-caminha" data-gronze target="_blank" rel="noopener">Gronze ↗</a></td>
+            </tr>
+            <tr>
+                <td><span data-i18n="map.tag">Tag</span> 6</td><td>Viladesuso</td>
+                <td><a class="book-link" href="https://www.gronze.com/galicia/pontevedra/viladesuso/albergue-da-estrela" data-gronze target="_blank" rel="noopener">Albergue da Estrela</a><br><span class="book-note" data-i18n="s5.note">Estrada Vella 2 · Tel. +34 649 286 110 · Check-in 14:00–20:00 · geöffnet 01.02.–10.11.</span></td>
+                <td data-i18n-html="s5.p1">18–20 €</td>
+                <td>—</td>
+                <td><span class="booked-mark">✓</span><span data-i18n="st.reservierbar">reservierbar</span><br><span class="res-open" data-i18n="st.offen">noch nicht reserviert</span></td>
+                <td><a class="book-link" href="https://www.google.com/maps/search/?api=1&amp;query=42.033844%2C-8.881654" target="_blank" rel="noopener" data-i18n="link.karte">Karte ↗</a><br><a class="book-link" href="https://www.gronze.com/galicia/pontevedra/viladesuso/albergue-da-estrela" data-gronze target="_blank" rel="noopener">Gronze ↗</a></td>
+            </tr>
+            <tr>
+                <td><span data-i18n="map.tag">Tag</span> 7</td><td>Baiona</td>
+                <td><a class="book-link" href="https://www.gronze.com/galicia/pontevedra/baiona/albergue-estela-do-mar" data-gronze target="_blank" rel="noopener">Albergue Estela do Mar</a><br><span class="book-note" data-i18n="s6.note">Rúa Laureano Salgado 15 · Tel. +34 986 133 213 · Check-in 13:00 · geöffnet 09.01.–15.12.</span></td>
+                <td data-i18n-html="s6.p1">19 €</td>
+                <td><span class="book-note" data-i18n="st.preisfehlt">kein Preis auf Gronze</span></td>
+                <td><span class="booked-mark">✓</span><span data-i18n="st.reservierbar">reservierbar</span><br><span class="res-open" data-i18n="st.offen">noch nicht reserviert</span></td>
+                <td><a class="book-link" href="https://www.google.com/maps/search/?api=1&amp;query=42.121479%2C-8.852664" target="_blank" rel="noopener" data-i18n="link.karte">Karte ↗</a><br><a class="book-link" href="https://www.gronze.com/galicia/pontevedra/baiona/albergue-estela-do-mar" data-gronze target="_blank" rel="noopener">Gronze ↗</a></td>
+            </tr>
+            <tr>
+                <td><span data-i18n="map.tag">Tag</span> 8</td><td>Vigo</td>
+                <td><a class="book-link" href="https://www.gronze.com/galicia/pontevedra/vigo/hostal-ancla-dorada" data-gronze target="_blank" rel="noopener">Hostal Ancla Dorada</a><br><span class="book-note" data-i18n="s7.note">Rúa dos Irmandiños 2 · Tel. +34 986 436 607</span></td>
+                <td data-i18n-html="s7.p1">ab 28 €<br><span class="book-note">Einzelzimmer</span></td>
+                <td data-i18n="s7.p2">ab 33 €</td>
+                <td><span class="booked-mark">✓</span><span data-i18n="st.reservierbar">reservierbar</span><br><span class="res-open" data-i18n="st.offen">noch nicht reserviert</span></td>
+                <td><a class="book-link" href="https://www.google.com/maps/search/?api=1&amp;query=42.235378%2C-8.716720" target="_blank" rel="noopener" data-i18n="link.karte">Karte ↗</a><br><a class="book-link" href="https://www.gronze.com/galicia/pontevedra/vigo/hostal-ancla-dorada" data-gronze target="_blank" rel="noopener">Gronze ↗</a></td>
+            </tr>
+            <tr>
+                <td><span data-i18n="map.tag">Tag</span> 9</td><td>Redondela</td>
+                <td><a class="book-link" href="https://www.gronze.com/galicia/pontevedra/redondela/albergue-conserveira" data-gronze target="_blank" rel="noopener">Albergue A Conserveira</a><br><span class="book-note" data-i18n="s8.note">Rúa Pai Crespo 60 · Tel. +34 676 667 293 · Check-in 12:00 · ganzjährig geöffnet</span></td>
+                <td data-i18n-html="s8.p1">16–17 €</td>
+                <td data-i18n="s8.p2">50 €</td>
+                <td><span class="booked-mark">✓</span><span data-i18n="st.reservierbar">reservierbar</span><br><span class="res-open" data-i18n="st.offen">noch nicht reserviert</span></td>
+                <td><a class="book-link" href="https://www.google.com/maps/search/?api=1&amp;query=42.280220%2C-8.610445" target="_blank" rel="noopener" data-i18n="link.karte">Karte ↗</a><br><a class="book-link" href="https://www.gronze.com/galicia/pontevedra/redondela/albergue-conserveira" data-gronze target="_blank" rel="noopener">Gronze ↗</a></td>
+            </tr>
+            <tr>
+                <td><span data-i18n="map.tag">Tag</span> 10</td><td>Pontevedra</td>
+                <td><a class="book-link" href="https://www.gronze.com/galicia/pontevedra/pontevedra/nacama-hostel" data-gronze target="_blank" rel="noopener">Nacama Hostel</a><br><span class="book-note" data-i18n="s9.note">Rúa das Lavandeiras 1 · Tel. +34 986 050 888 · Check-in 13:00–18:00 · geöffnet März–November</span></td>
+                <td data-i18n-html="s9.p1">20–22 €</td>
+                <td>—</td>
+                <td><span class="booked-mark">✓</span><span data-i18n="st.reservierbar">reservierbar</span><br><span class="res-open" data-i18n="st.offen">noch nicht reserviert</span></td>
+                <td><a class="book-link" href="https://www.google.com/maps/search/?api=1&amp;query=42.426533%2C-8.638989" target="_blank" rel="noopener" data-i18n="link.karte">Karte ↗</a><br><a class="book-link" href="https://www.gronze.com/galicia/pontevedra/pontevedra/nacama-hostel" data-gronze target="_blank" rel="noopener">Gronze ↗</a></td>
+            </tr>
+            <tr>
+                <td><span data-i18n="map.tag">Tag</span> 11</td><td>Armenteira</td>
+                <td><a class="book-link" href="https://www.gronze.com/galicia/pontevedra/armenteira/caroi-hostel-rooms" data-gronze target="_blank" rel="noopener">Caroi Hostel &amp; Rooms</a><br><span class="book-note" data-i18n="s10.note">Lugar Vilar 5C · Tel. +34 696 891 819 · Check-in 13:00–19:00 · ganzjährig geöffnet</span></td>
+                <td data-i18n-html="s10.p1">ab 29 €</td>
+                <td data-i18n="s10.p2">ab 80 €</td>
+                <td><span class="booked-mark">✓</span><span data-i18n="st.reservierbar">reservierbar</span><br><span class="res-open" data-i18n="st.offen">noch nicht reserviert</span></td>
+                <td><a class="book-link" href="https://www.google.com/maps/search/?api=1&amp;query=42.464214%2C-8.740345" target="_blank" rel="noopener" data-i18n="link.karte">Karte ↗</a><br><a class="book-link" href="https://www.gronze.com/galicia/pontevedra/armenteira/caroi-hostel-rooms" data-gronze target="_blank" rel="noopener">Gronze ↗</a></td>
+            </tr>
+            <tr>
+                <td><span data-i18n="map.tag">Tag</span> 12</td><td>Vilanova de Arousa</td>
+                <td><a class="book-link" href="https://www.gronze.com/galicia/pontevedra/vilanova-arousa/albergue-salazon" data-gronze target="_blank" rel="noopener">Albergue A Salazón</a><br><span class="book-note" data-i18n="s11.note">Caleixón do Boliche 7 · Tel. +34 606 365 561 · Check-in 14:00–17:00 · geöffnet 20.03.–02.11.</span></td>
+                <td data-i18n-html="s11.p1">22 €</td>
+                <td data-i18n="s11.p2">54 €</td>
+                <td><span class="booked-mark">✓</span><span data-i18n="st.reservierbar">reservierbar</span><br><span class="res-open" data-i18n="st.offen">noch nicht reserviert</span></td>
+                <td><a class="book-link" href="https://www.google.com/maps/search/?api=1&amp;query=42.562877%2C-8.829645" target="_blank" rel="noopener" data-i18n="link.karte">Karte ↗</a><br><a class="book-link" href="https://www.gronze.com/galicia/pontevedra/vilanova-arousa/albergue-salazon" data-gronze target="_blank" rel="noopener">Gronze ↗</a></td>
+            </tr>
+            <tr>
+                <td><span data-i18n="map.tag">Tag</span> 13</td><td>Santiago de Compostela</td>
+                <td><a class="book-link" href="https://www.gronze.com/galicia/coruna/santiago-compostela/albergue-porta-real" data-gronze target="_blank" rel="noopener">Albergue Porta Real</a><br><span class="book-note" data-i18n="s12.note">Rúa dos Concheiros 10 · Tel. +34 633 610 114 · Check-in 13:00–17:00 · geöffnet 01.04.–31.10.</span></td>
+                <td data-i18n-html="s12.p1">ab 21 €</td>
+                <td>—</td>
+                <td><span class="booked-mark">✓</span><span data-i18n="st.reservierbar">reservierbar</span><br><span class="res-open" data-i18n="st.offen">noch nicht reserviert</span></td>
+                <td><a class="book-link" href="https://www.google.com/maps/search/?api=1&amp;query=42.882144%2C-8.534495" target="_blank" rel="noopener" data-i18n="link.karte">Karte ↗</a><br><a class="book-link" href="https://www.gronze.com/galicia/coruna/santiago-compostela/albergue-porta-real" data-gronze target="_blank" rel="noopener">Gronze ↗</a></td>
+            </tr>
+        </table>
+        </div>
+        <p class="hinweis" data-i18n="uebernachtungen.legende">✓ = Reservierung laut Gronze möglich. Einzelbett = Bett im Schlafsaal pro Person (in Vigo Einzelzimmer), Doppelzimmer = Preis pro Zimmer. Preise sind Richtwerte von Gronze, Stand 28.12.2026. Die 12 Nächte ab Tag 2 kosten im Einzelbett zusammen ab 247 €.</p>
+    </section>
+
+    <!-- 4. Karten -->
+    <section id="karten" class="guide-section">
+        <h2 data-i18n="toc.item4">Karten</h2>
+        <p class="section-sub" data-i18n="karten.sub">Meine geplante Route, Etappe für Etappe</p>
+        <div id="camino-map" class="camino-map" data-route="data/camino-coastal-route.geojson" role="img" data-i18n-aria-label="map.aria" aria-label="Karte der Küstenroute von Porto nach Santiago de Compostela"></div>
+        <p class="camino-map-credit" data-i18n-html="karten.credit">Verlauf: Wanderwege aus <a href="https://www.openstreetmap.org" target="_blank" rel="noopener">OpenStreetMap</a>, berechnet mit <a href="https://brouter.de" target="_blank" rel="noopener">BRouter</a>. Gepunktet = Boot. Die Markierung vor Ort kann abweichen.</p>
+        <p class="section-sub" style="margin-top:2.5rem" data-i18n="karten.sub2">Weitere Karte</p>
+        <p data-i18n="karten.text2">Die beste kostenlose Karte mit Höhenprofilen &amp; Herbergen bietet Gronze.</p>
+        <div class="external-links">
+            <a href="https://www.gronze.com/camino-portugues-costa" data-gronze target="_blank" rel="noopener" data-i18n="karten.link">Gesamtkarte (Gronze) ↗</a>
+        </div>
+    </section>
+
+    <!-- 5. Packliste -->
+    <section id="packliste" class="guide-section">
+        <h2 data-i18n="toc.item5">Meine Packliste</h2>
+        <p class="section-sub" data-i18n="packliste.sub">Wird noch ergänzt</p>
+        <p class="packliste-final-link"><a href="packliste-2027.html" data-i18n="packliste.link">Meine Packliste für 2027 →</a></p>
+    </section>
+
+    <!-- 6. Kosten (Zahlen von 2026 durchgestrichen, bis die Werte für 2027 feststehen) -->
+    <section id="kosten" class="guide-section">
+        <h2 data-i18n="toc.item6">Kostenübersicht</h2>
+        <p class="section-sub" data-i18n="kosten.sub">13 Tage · 3 Budgets</p>
+        <p class="hinweis" data-i18n="kosten.hinweis">Die durchgestrichenen Zahlen stammen von 2026. Die Werte für 2027 trage ich noch ein.</p>
+        <div class="guide-table-wrap">
+        <table class="guide-table">
+            <tr><th data-i18n="kosten.th.budget">Budget</th><th data-i18n="kosten.th.proTag">pro Tag</th><th data-i18n="kosten.th.reise">+ An-/Rückreise &amp; Einmalkosten</th><th data-i18n="kosten.th.gesamt">Gesamt (Richtwert)</th></tr>
+            <tr><td data-i18n="kosten.spar">💰 Sparbudget</td><td><s>~25–30 €</s></td><td><s>+ ~120 €</s></td><td><s>≈ 450–550 €</s></td></tr>
+            <tr><td data-i18n="kosten.durchschnitt">💶 Durchschnitt</td><td><s>~40–50 €</s></td><td><s>+ ~250 €</s></td><td><s>≈ 850–950 €</s></td></tr>
+            <tr><td data-i18n="kosten.komfort">💳 Komfort</td><td><s>~75–110 €</s></td><td><s>+ ~450 €</s></td><td><s>≈ 1.600–1.800 €</s></td></tr>
+        </table>
+        </div>
+        <ul>
+            <li data-i18n-html="kosten.li1">Pilgerpass <s>~2–3 €</s> · Compostela-Urkunde <s>3 €</s></li>
+            <li data-i18n-html="kosten.li2">Menú del peregrino (3 Gänge inkl. Wein) <s>~10–15 €</s> = bestes Preis-Leistungs-Essen</li>
+            <li data-i18n-html="kosten.li3">Immer <s>100–150 €</s> Notreserve (bar + Karte) einplanen</li>
+            <li data-i18n-html="kosten.li4">Viele Dörfer/Herbergen nur Bar — Bargeld in größeren Orten ziehen</li>
+        </ul>
+        <div class="infobox" data-i18n="kosten.infobox">Flüge nach Porto &amp; ab Santiago (SCQ) früh buchen; Rückreise auch per Bus (ALSA) oder Bahn (Renfe) möglich. Alle Preise sind Richtwerte — vor Reise prüfen.</div>
+
+        <h3 data-i18n="kosten.tatsaechlich.h3">Meine tatsächlichen Kosten</h3>
+        <div class="guide-table-wrap">
+        <table class="guide-table">
+            <tr><th data-i18n="kosten.tatsaechlich.th.posten">Posten</th><th data-i18n="kosten.tatsaechlich.th.betrag">Betrag</th></tr>
+            <tr><td data-i18n="kosten.tatsaechlich.unterkuenfte">🏨 Unterkünfte</td><td><s>356,49 €</s></td></tr>
+            <tr><td data-i18n="kosten.tatsaechlich.fluege">✈️ Flüge</td><td><s>262,87 €</s></td></tr>
+            <tr><td data-i18n="kosten.tatsaechlich.schiffSpirituell">⛴️ Schiff, Spiritueller Weg (Vilanova de Arousa → Pontecesures)</td><td><s>30 €</s></td></tr>
+            <tr><td data-i18n="kosten.tatsaechlich.schiffInsel">⛴️ Schiff, Inselbesuch (Islas Cíes)</td><td><s>30 €</s></td></tr>
+            <tr><td data-i18n="kosten.tatsaechlich.busPorto">🚌 Bus zurück nach Porto</td><td><s>30 €</s></td></tr>
+            <tr><td data-i18n="kosten.tatsaechlich.sonstiges">🍽️ Sonstiges (Essen, Trinken etc.)</td><td><s data-i18n="kosten.tatsaechlich.sonstigesBetrag">~50 €/Tag</s></td></tr>
+            <tr><td data-i18n="kosten.tatsaechlich.vorbereitung">🎒 Einkäufe Vorbereitung (Rucksack, Schuhe etc.)</td><td><s data-i18n="kosten.tatsaechlich.vorbereitungBetrag">ca. 400 €</s></td></tr>
+        </table>
+        </div>
+    </section>
+
+    <!-- 7. Quellen -->
+    <section id="quellen" class="guide-section" style="border-bottom:none">
+        <h2 data-i18n="toc.item8">Quellen &amp; Hinweise</h2>
+        <p class="section-sub" data-i18n="quellen.sub">Aktualität &amp; Nachweise</p>
+        <h3 data-i18n="quellen.h3">Hauptquellen</h3>
+        <div class="external-links">
+            <a href="https://www.gronze.com/camino-portugues-costa" data-gronze target="_blank" rel="noopener" data-i18n="quellen.link1">Gronze — Etappen &amp; Herbergen ↗</a>
+            <a href="https://oficinadelperegrino.com" target="_blank" rel="noopener" data-i18n="link.pilgerbuero">Pilgerbüro Santiago ↗</a>
+            <a href="https://www.csj.org.uk" target="_blank" rel="noopener">Confraternity of St James ↗</a>
+            <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons ↗</a>
+            <a href="https://www.openstreetmap.org" target="_blank" rel="noopener">OpenStreetMap ↗</a>
+            <a href="https://maps.google.com" target="_blank" rel="noopener">Google Maps ↗</a>
+        </div>
+        <p class="disclaimer" data-i18n="quellen.disclaimer">Dieser Reiseführer wurde für die private Nutzung erstellt. Kartendaten © OpenStreetMap-Mitwirkende / Google Maps.</p>
+    </section>
+
+    </div><!-- Ende guide-wrap -->
+
+    <!-- Aufruf zum Weiterlesen -->
+    <section class="guide-cta">
+        <h2 style="font-size:clamp(1.8rem,4vw,2.6rem)" data-i18n="cta.title">Bereit für den Weg?</h2>
+        <p style="color:#555;max-width:520px;margin:0.8rem auto 0" data-i18n="cta.text">Buen Camino!</p>
+        <a href="index.html#adventures" class="btn" data-i18n="cta.btn">Zurück zu den Abenteuern</a>
+    </section>
+
+    <!-- Fußzeile -->
+    <footer class="footer">
+        <p data-i18n="footer.rights">© 2026 Barvenko. Alle Rechte vorbehalten.</p>
+        <p><a href="index.html">barvenko.de</a></p>
+    </footer>
+
+    <div class="scroll-nav">
+        <button type="button" class="scroll-to-bottom" data-i18n-aria-label="footer.bottom" aria-label="Nach unten">↓</button>
+        <a href="#top" class="back-to-top" data-i18n-aria-label="footer.top" aria-label="Nach oben">↑</a>
+    </div>
+
+    <script src="js/navigation.js"></script>
+
+    <div class="stage-lightbox" id="stage-lightbox"><img id="stage-lightbox-img" alt=""></div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="js/jakobsweg.js"></script>
+
+</body>
+</html>

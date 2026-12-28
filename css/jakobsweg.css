@@ -129,6 +129,9 @@ table.guide-table { width: 100%; border-collapse: collapse; font-size: 0.94rem; 
 table.guide-table th, table.guide-table td { text-align: left; padding: 0.75rem 0.85rem; border-bottom: 1px solid var(--line); }
 table.guide-table th { background: #eae5de; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; font-size: 0.74rem; color: var(--text); }
 table.guide-table tr:hover td { background: #faf7f3; }
+table.guide-table--kompakt { font-size: 0.88rem; }
+table.guide-table--kompakt th, table.guide-table--kompakt td { padding: 0.7rem 0.5rem; }
+table.guide-table--kompakt th { font-size: 0.68rem; letter-spacing: 0; }
 
 /* Infoboxen */
 .infobox { border-left: 3px solid var(--accent); background: #f5efe7; padding: 1rem 1.3rem; margin: 1.3rem 0; font-size: 0.98rem; line-height: 1.7; color: var(--text-soft); border-radius: 0 6px 6px 0; }
@@ -198,6 +201,7 @@ table.guide-table tr:hover td { background: #faf7f3; }
 .book-link:hover { opacity: 1; color: var(--accent); }
 .book-note { color: #6a655d; font-size: 0.82rem; white-space: normal; }
 .booked-mark { color: #4f7a4f; font-weight: 700; margin-right: 0.3rem; }
+.res-open { display: inline-block; background: #f6e2da; color: #a3401b; border-radius: 30px; padding: 0.2rem 0.65rem; font-size: 0.74rem; font-weight: 500; white-space: nowrap; }
 .img-source { font-size: 0.72rem; color: #948c7d; margin: -0.9rem 0 0.8rem; }
 .img-source a { color: #948c7d; text-decoration: underline; }
 
