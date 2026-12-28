@@ -15,6 +15,7 @@ veröffentlicht über GitHub Pages (Domain siehe `CNAME`).
 | `packliste-final.html`     | Endgültige Packliste mit Fotogalerie                          |
 | `geschichte-legenden.html` | Geschichte & Legenden des Camino Portugués                    |
 | `tagebuch.html`            | Reisetagebuch (Firebase, Einträge nur nach Anmeldung)         |
+| `tagebuch-2027.html`       | Reisetagebuch 2027: zeigt Einträge ab 01.12.2026 (`data-von`), das alte zeigt frühere (`data-bis`) |
 | `notizen.html`             | Private Notizen (Firebase, nicht verlinkt, nur mit Login)     |
 
 Die HTML-Seiten liegen bewusst im Hauptordner, damit die öffentlichen Adressen

@@ -2,13 +2,20 @@
 // (nach Anmeldung) anlegen, bearbeiten und löschen.
 import {
     collection, addDoc, updateDoc, deleteDoc, doc,
-    onSnapshot, query, orderBy, limit, serverTimestamp, getCountFromServer
+    onSnapshot, query, where, orderBy, limit, serverTimestamp, getCountFromServer
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 import {
     signInWithEmailAndPassword, signOut, onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import { db, auth } from "./gemeinsam/firebase.js";
 import { currentLang, t, esc, formatDate, resizeImage } from "./gemeinsam/hilfsfunktionen.js";
+
+// Alle Tagebücher liegen in derselben Firestore-Sammlung und werden nach Datum getrennt.
+// Am <body> steht der Zeitraum der Seite: data-von (ab diesem Tag) bzw. data-bis (vor diesem Tag).
+const { von, bis } = document.body.dataset;
+const ZEITRAUM = [];
+if (von) ZEITRAUM.push(where("createdAt", ">=", new Date(`${von}T00:00:00+01:00`)));
+if (bis) ZEITRAUM.push(where("createdAt", "<", new Date(`${bis}T00:00:00+01:00`)));
 
 let isLoggedIn = false;
 let entries = [];
@@ -365,7 +372,7 @@ function renderAuthStatus() {
 function subscribeEntries() {
     if (unsubscribeEntries) unsubscribeEntries();
     unsubscribeEntries = onSnapshot(
-        query(collection(db, "entries"), orderBy("createdAt", "desc"), limit(pageSize)),
+        query(collection(db, "entries"), ...ZEITRAUM, orderBy("createdAt", "desc"), limit(pageSize)),
         (snap) => {
             entries = snap.docs.map(d => ({ id: d.id, ...d.data() }));
             entriesLoaded = true;
@@ -383,7 +390,7 @@ subscribeEntries();
 
 // Günstige Zählabfrage – liefert nur die Anzahl, nicht die (fotolastigen) Inhalte –
 // damit die echte Gesamtzahl sofort angezeigt werden kann, unabhängig von pageSize.
-getCountFromServer(collection(db, "entries")).then((snap) => {
+getCountFromServer(query(collection(db, "entries"), ...ZEITRAUM)).then((snap) => {
     totalCount = snap.data().count;
     hasMore = entries.length < totalCount;
     paint();
